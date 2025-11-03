@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Romanian Live Translator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-primary">
+        <h1>Romanian Live Translator</h1>
+        <p>Stream Romanian speech into English and Russian text &amp; audio.</p>
+      </div>
+      <div class="header-actions">
+        <div class="status-chip">
+          <span id="status-indicator" class="status-indicator idle"></span>
+          <span id="status-text">Idle</span>
+        </div>
+        <button id="download-btn" class="secondary">Download Session</button>
+        <button id="settings-btn" class="ghost">Settings</button>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <section class="panel transcript-panel">
+        <div class="panel-header">
+          <h2>Romanian Transcript</h2>
+        </div>
+        <div id="romanian-log" class="text-log" role="log" aria-live="polite"></div>
+      </section>
+
+      <section class="panel translation-panel">
+        <div class="panel-header">
+          <h2>Translations</h2>
+          <span id="translation-mode-label" class="mode-label">Split: English &amp; Russian</span>
+        </div>
+        <div id="translations-container">
+          <div id="split-layout" class="layout layout-split">
+            <article class="translation-column" data-lang="en">
+              <header><h3>English</h3></header>
+              <div id="english-log" class="text-log"></div>
+              <button class="small speak-btn" data-language="en">Speak English</button>
+            </article>
+            <article class="translation-column" data-lang="ru">
+              <header><h3>Russian</h3></header>
+              <div id="russian-log" class="text-log"></div>
+              <button class="small speak-btn" data-language="ru">Speak Russian</button>
+            </article>
+          </div>
+          <div id="single-layout" class="layout layout-single" hidden>
+            <div id="combined-log" class="text-log"></div>
+            <div class="speak-actions">
+              <button class="small speak-btn" data-language="en">Speak English</button>
+              <button class="small speak-btn" data-language="ru">Speak Russian</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Built for fast Romanian-to-English/Russian translation demos.</span>
+    </footer>
+
+    <div id="settings-overlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-backdrop"></div>
+      <div class="overlay-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="overlay-header">
+          <h2 id="settings-title">Session Settings</h2>
+          <button id="close-settings" class="icon-btn" aria-label="Close settings">&times;</button>
+        </header>
+        <div class="overlay-body">
+          <section class="overlay-section">
+            <h3>Capture</h3>
+            <div class="field">
+              <label for="microphone-select">Microphone</label>
+              <select id="microphone-select"></select>
+            </div>
+            <div class="buttons">
+              <button id="start-btn" class="primary">Start Listening</button>
+              <button id="stop-btn" class="secondary" disabled>Stop</button>
+              <button id="clear-btn" class="ghost">Clear Session</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="speech-toggle" checked />
+              <span>Speak translations aloud</span>
+            </label>
+          </section>
+
+          <section class="overlay-section">
+            <h3>Translation Layout</h3>
+            <div class="radio-group" id="layout-group">
+              <label>
+                <input type="radio" name="layout-mode" value="split" checked />
+                Split: English &amp; Russian columns
+              </label>
+              <label>
+                <input type="radio" name="layout-mode" value="english" />
+                English only
+              </label>
+              <label>
+                <input type="radio" name="layout-mode" value="russian" />
+                Russian only
+              </label>
+              <label>
+                <input type="radio" name="layout-mode" value="combined" />
+                Combined feed
+              </label>
+            </div>
+          </section>
+
+          <section class="overlay-section">
+            <h3>Display</h3>
+            <div class="field range-field">
+              <label for="font-size-range">Log font size</label>
+              <div class="range-control">
+                <input type="range" id="font-size-range" min="0.8" max="1.8" step="0.1" value="1" />
+                <span id="font-size-value">100%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="overlay-section">
+            <h3>Tips</h3>
+            <ul class="tips-list">
+              <li>Grant microphone access when prompted.</li>
+              <li>Use “Clear Session” to reset transcripts &amp; translations.</li>
+              <li>Download your transcripts anytime from the header.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
